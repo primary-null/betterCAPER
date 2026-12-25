@@ -8,9 +8,14 @@ import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.connection.channel.direct.Parameters
 import net.schmizz.sshj.transport.DisconnectListener
 import net.schmizz.sshj.common.DisconnectReason
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+
+/** A free local port that only this device can reach. `ServerSocket(0)` alone would listen on every network. */
+internal fun openLoopbackSocket(): ServerSocket =
+    ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
 
 data class OpenedTunnel(val localPort: Int, val epoch: Int)
 
@@ -80,12 +85,12 @@ class SshTunnelManager(private val storage: SecureStorage) {
                 }
             })
 
-            val ss = ServerSocket(0)
+            val ss = openLoopbackSocket()
             apiSocket = ss
             val localPort = ss.localPort
-            val gpsSs = ServerSocket(0)
+            val gpsSs = openLoopbackSocket()
             gpsSocket = gpsSs
-            val uiSs = ServerSocket(0)
+            val uiSs = openLoopbackSocket()
             uiSocket = uiSs
 
             val forwarder = ssh.newLocalPortForwarder(
