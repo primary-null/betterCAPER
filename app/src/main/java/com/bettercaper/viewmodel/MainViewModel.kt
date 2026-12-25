@@ -153,7 +153,7 @@ class MainViewModel @Inject constructor(
     init {
         _savedConnections.value = repo.load()
         if (secureStorage.keystoreUnavailable) {
-            showToast("Saved secrets are not encrypted on this device because the Android keystore is unavailable.")
+            showToast("The Android keystore is unavailable, so saved connections are kept only until the app closes.")
         }
     }
 
