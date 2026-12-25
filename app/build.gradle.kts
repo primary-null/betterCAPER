@@ -105,6 +105,7 @@ android {
             excludes += "META-INF/*.RSA"
             excludes += "META-INF/LICENSE*"
             excludes += "META-INF/NOTICE*"
+            excludes += "META-INF/versions/*/OSGI-INF/MANIFEST.MF"
         }
     }
 }
@@ -123,6 +124,8 @@ dependencies {
     implementation(libs.androidx.viewmodel.compose)
     implementation(libs.sshj)
     implementation(libs.bcprov.jdk18on)
+    // sshj brings an older bcpkix; all BouncyCastle parts have to be the same version.
+    implementation(libs.bcpkix.jdk18on)
     implementation(libs.security.crypto)
     implementation(libs.okhttp)
     implementation(libs.gson)
