@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The SSH tunnel's local ports accept connections only from the phone itself. In 1.0, other devices on the same network could reach them.
+- Android backup and device transfer no longer copy app data, which includes saved connections.
+- If the Android keystore cannot be opened, saved connections are kept in memory until the app closes. They are no longer written to storage unencrypted.
+- BouncyCastle is updated from 1.78.1 to 1.85, which fixes known vulnerabilities.
+
 ## 1.0
 
 Version name `1.0`, version code `1`.
